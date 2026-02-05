@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Ticket Booking</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>Movie Ticketing</h1>
+    <p class="subtitle">Book movies, select seats, and enjoy!</p>
+  </header>
+
+  <!-- City Selection -->
+  <section class="cities">
+    <h2>Select Your City</h2>
+    <div class="city-list" id="cityList">
+      <div class="city-card" data-city="Hyderabad">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.ggj7xFzg1OCqkPG26y5f7QHaEo?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Hyderabad">
+        <h3>Hyderabad</h3>
+        <p>Popular theaters & latest movies</p>
+      </div>
+      <div class="city-card" data-city="Bangalore">
+        <img src="https://as2.ftcdn.net/v2/jpg/02/58/93/91/1000_F_258939199_ovUhXKrWyUAo23Fqy2vc9aRaW934JfMx.jpg" alt="Bangalore">
+        <h3>Bangalore</h3>
+        <p>Top theaters & shows near you</p>
+      </div>
+      <div class="city-card" data-city="Chennai">
+        <img src="https://blog.novatr.com/hs-fs/hubfs/Meenakshi%20Temple%2c%20Madurai.png?width=2000&height=1200&name=Meenakshi%20Temple%2c%20Madurai.png" alt="Chennai">
+        <h3>Chennai</h3>
+        <p>Enjoy latest blockbusters</p>
+      </div>
+      <div class="city-card" data-city="Visakhapatnam">
+        <img src="https://content.r9cdn.net/rimg/dimg/4b/08/e30921a2-city-33567-172ca7cf26b.jpg?width=1440&height=810&xhint=3323&yhint=2242&crop=true" alt="Visakhapatnam">
+        <h3>Visakhapatnam</h3>
+        <p>Enjoy latest blockbusters</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Theater, Date & Showtime Selection -->
+  <section class="selection">
+    <div class="select-group" id="theaterDiv" style="display:none;">
+      <label for="theaterSelect">Select Theater:</label>
+      <select id="theaterSelect">
+        <option value="">--Select Theater--</option>
+      </select>
+    </div>
+
+    <div class="select-group" id="dateDiv" style="display:none;">
+      <label for="dateSelect">Select Date:</label>
+      <input type="date" id="dateSelect" min="">
+      <span id="dayOfWeek" class="day-of-week"></span>
+    </div>
+
+    <div class="select-group" id="showtimeDiv" style="display:none;">
+      <label for="showtimeSelect">Select Showtime:</label>
+      <select id="showtimeSelect">
+        <option value="">--Select Showtime--</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- Movies -->
+  <section class="movies">
+    <h2>Now Showing</h2>
+    <div class="movie-list" id="movieList"></div>
+  </section>
+
+  <!-- Seat Selection -->
+  <section class="theater" id="theaterSection" style="display:none;">
+    <h2 id="selectedMovie"></h2>
+
+    <div class="seat-legend">
+      <div><span class="seat vip"></span> VIP (₹400)</div>
+      <div><span class="seat premium"></span> Premium (₹300)</div>
+      <div><span class="seat regular"></span> Regular (₹200)</div>
+      <div><span class="seat occupied"></span> Booked</div>
+    </div>
+
+    <div class="screen">SCREEN</div>
+    <div class="seats-container" id="seatsContainer"></div>
+
+    <div class="booking-info">
+      <p>Selected Seats: <span id="selectedSeats">0</span></p>
+      <p>Total Price: ₹<span id="totalPrice">0</span></p>
+      <button id="bookBtn">Book Now</button>
+    </div>
+  </section>
+
+  <!-- Booking Confirmation -->
+  <section class="confirmation" id="confirmation" style="display:none;">
+    <h2>Booking Confirmed!</h2>
+    <p>You have booked seats <span id="confSeats"></span> for <span id="confMovie"></span> at <span id="confTheater"></span> on <span id="confDate"></span> (<span id="confDay"></span>) at <span id="confShowtime"></span>.</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Movie Booking</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
